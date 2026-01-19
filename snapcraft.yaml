@@ -18,22 +18,22 @@ slots:
     interface: content
     source:
       read:
-        - $SNAP/usr/share/icons/Qogir
-        - $SNAP/usr/share/icons/Qogir-Dark
-        - $SNAP/usr/share/icons/Qogir-Light
-        - $SNAP/usr/share/icons/Qogir-Manjaro
-        - $SNAP/usr/share/icons/Qogir-Manjaro-Dark
-        - $SNAP/usr/share/icons/Qogir-Manjaro-Light
-        - $SNAP/usr/share/icons/Qogir-Ubuntu
-        - $SNAP/usr/share/icons/Qogir-Ubuntu-Dark
-        - $SNAP/usr/share/icons/Qogir-Ubuntu-Light
+        - $SNAP/share/icons/Qogir
+        - $SNAP/share/icons/Qogir-Dark
+        - $SNAP/share/icons/Qogir-Light
+        - $SNAP/share/icons/Qogir-Manjaro
+        - $SNAP/share/icons/Qogir-Manjaro-Dark
+        - $SNAP/share/icons/Qogir-Manjaro-Light
+        - $SNAP/share/icons/Qogir-Ubuntu
+        - $SNAP/share/icons/Qogir-Ubuntu-Dark
+        - $SNAP/share/icons/Qogir-Ubuntu-Light
 parts:
   icon-theme-qogir:
     plugin: nil
     source: https://github.com/vinceliuice/Qogir-icon-theme.git
     override-build: |
-      mkdir -p $CRAFT_PART_INSTALL/usr/share/icons
-      ./install.sh --theme all --dest $CRAFT_PART_INSTALL/usr/share/icons
+      mkdir -p $CRAFT_PART_INSTALL/share/icons
+      ./install.sh --theme all --dest $CRAFT_PART_INSTALL/share/icons
       craftctl set version=$(date +%Y-%m-%d)
     prime:
-      - usr/share/icons
+      - share/icons
